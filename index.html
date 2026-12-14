@@ -72,9 +72,16 @@ button:focus-visible{outline:2px solid var(--uv);outline-offset:2px}
 @media(max-width:420px){.en .ch{display:none}.en .nm{font-size:13px;padding:6px 6px 8px;text-align:center}}
 footer{color:var(--mute);font-size:13px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
 /* modale */
-dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 32px)}
+/* Fenêtre : reste sous la barre d'état de l'iPhone, seul son contenu défile */
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));overflow:hidden;
+  top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);
+  max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)}
+dialog[open]{display:flex;flex-direction:column}
+.mscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.lock,html.lock body{overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-.mhead{display:flex;gap:14px;align-items:center;padding:16px}
+.mhead{display:flex;gap:14px;align-items:center;padding:16px 64px 16px 16px}
 .mhead img{width:96px;height:96px;border-radius:10px;flex:none;object-fit:cover}
 .mhead h2{font-size:30px}
 .mhead p{margin:2px 0 0;color:var(--mute);font-size:14px}
@@ -86,7 +93,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .mev span{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .tag{display:inline-block;margin-left:6px;font-size:12px;color:#101214;background:var(--uv);border-radius:4px;padding:1px 5px;font-weight:700}
 .mbody .note{margin:0;font-size:16px}
-.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#2a2f34;color:var(--ink);font-size:22px;cursor:pointer}
+.close{position:absolute;z-index:1;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#2a2f34;color:var(--ink);font-size:22px;cursor:pointer}
 /* navigation */
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;display:inline-flex;align-items:center}
@@ -160,6 +167,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 <dialog id="dlg" aria-labelledby="dName">
   <button type="button" class="close" id="dClose" aria-label="Fermer">×</button>
+  <div class="mscroll">
   <div class="mhead"><img id="dImg" alt=""><div><h2 id="dName"></h2><p id="dEn"></p></div></div>
   <div class="mbody">
     <h3>Ses preuves</h3>
@@ -167,16 +175,19 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     <h3>À savoir</h3>
     <p class="note" id="dNote"></p>
   </div>
+  </div>
 </dialog>
 
 <dialog id="cdlg" aria-labelledby="cName">
   <button type="button" class="close" id="cClose" aria-label="Fermer">×</button>
+  <div class="mscroll">
   <div class="mhead"><div><h2 id="cName"></h2><p id="cEn"></p></div></div>
   <div class="mbody">
     <h3>Utilisation</h3>
     <p id="cUse"></p>
     <div id="cBody"></div>
     <p class="tip" id="cTip"></p>
+  </div>
   </div>
 </dialog>
 
@@ -279,6 +290,7 @@ enUl.addEventListener('click', ev => {
   if (e.preuve_forcee) note += ' En difficulté à preuves réduites, ' + P.find(x => x.id === e.preuve_forcee).nom + ' est toujours présente.';
   document.getElementById('dNote').textContent = note;
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  dlg.querySelector('.mscroll').scrollTop = 0;
 });
 document.getElementById('dClose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
@@ -302,7 +314,7 @@ function openObj(i) {
   const tip = document.getElementById('cTip');
   tip.textContent = o.astuce ? 'Astuce : ' + o.astuce : ''; tip.hidden = !o.astuce;
   if (cdlg.showModal) cdlg.showModal(); else cdlg.setAttribute('open', '');
-  cdlg.querySelector('.mbody').scrollTop = 0; cdlg.scrollTop = 0;
+  cdlg.querySelector('.mscroll').scrollTop = 0;
 }
 obUl.addEventListener('click', ev => { const b = ev.target.closest('.ob'); if (b) openObj(+b.dataset.i); });
 document.getElementById('cClose').addEventListener('click', () => cdlg.close());
@@ -323,6 +335,10 @@ function route() {
   document.querySelectorAll('.nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (dlg.open) dlg.close(); if (cdlg.open) cdlg.close();
   window.scrollTo(0, 0);
+}
+/* Bloque la page derrière tant qu'une fenêtre est ouverte */
+for (const d of [dlg, cdlg]) {
+  new MutationObserver(() => document.documentElement.classList.toggle('lock', dlg.open || cdlg.open)).observe(d, {attributes: true, attributeFilter: ['open']});
 }
 addEventListener('hashchange', route);
 route();
