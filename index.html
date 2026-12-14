@@ -88,14 +88,13 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .mbody .note{margin:0;font-size:16px}
 .close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#2a2f34;color:var(--ink);font-size:22px;cursor:pointer}
 /* navigation */
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;display:inline-flex;align-items:center}
 .nav a:hover{border-color:var(--mute)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .nav a:focus-visible{outline:2px solid var(--uv);outline-offset:2px}
 /* codex des objets maudits */
-#codex{scroll-margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
-#codex .bar{margin-top:26px}
-.rules{margin:0 0 14px;padding:0 0 0 18px;color:var(--mute);font-size:14px}
+.rules{margin:22px 0 14px;padding:0 0 0 18px;color:var(--mute);font-size:14px}
 .rules li{margin:2px 0}
 #objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 40px;padding:0;list-style:none}
 .ob{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .15s}
@@ -118,13 +117,14 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
-<header class="band" id="top"><div class="wrap">
-  <h1>Journal d'enquête</h1>
-  <p class="sub">Coche les preuves trouvées pendant la partie. Les preuves impossibles se barrent et les entités impossibles disparaissent toutes seules.</p>
-  <nav class="nav" aria-label="Sections"><a href="#top">Preuves et entités</a><a href="#codex">Objets maudits</a></nav>
+<header class="band"><div class="wrap">
+  <nav class="nav" aria-label="Pages"><a href="#journal" data-v="journal">Journal d'enquête</a><a href="#objets-maudits" data-v="objets-maudits">Objets maudits</a></nav>
+  <h1 id="pTitle">Journal d'enquête</h1>
+  <p class="sub" id="pSub">Coche les preuves trouvées pendant la partie. Les preuves impossibles se barrent et les entités impossibles disparaissent toutes seules.</p>
 </div></header>
 
 <main class="band"><div class="wrap">
+  <div id="vJournal">
   <div class="bar">
     <div>
       <h2>Preuves</h2>
@@ -144,9 +144,9 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
   <p id="count" aria-live="polite"></p>
   <ul id="ents"></ul>
+  </div>
 
-  <section id="codex" aria-labelledby="cTitle">
-    <div class="bar"><h2 id="cTitle">Objets maudits</h2></div>
+  <section id="vCodex" aria-label="Objets maudits" hidden>
     <ul class="rules" id="rules"></ul>
     <p class="help">Touche un objet pour voir comment l'utiliser, ce qu'il coûte et ce qui le fait mal tourner.</p>
     <ul id="objs"></ul>
@@ -307,6 +307,25 @@ function openObj(i) {
 obUl.addEventListener('click', ev => { const b = ev.target.closest('.ob'); if (b) openObj(+b.dataset.i); });
 document.getElementById('cClose').addEventListener('click', () => cdlg.close());
 cdlg.addEventListener('click', ev => { if (ev.target === cdlg) cdlg.close(); });
+
+/* Deux pages : le journal et le codex. Les preuves cochées restent en mémoire. */
+const VIEWS = {
+  'journal': {t: "Journal d'enquête", s: 'Coche les preuves trouvées pendant la partie. Les preuves impossibles se barrent et les entités impossibles disparaissent toutes seules.'},
+  'objets-maudits': {t: 'Objets maudits', s: "Ce que fait chaque objet maudit, ce qu'il coûte en santé mentale et ce qui déclenche une chasse maudite."}
+};
+function route() {
+  const v = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'journal';
+  document.getElementById('vJournal').hidden = v !== 'journal';
+  document.getElementById('vCodex').hidden = v !== 'objets-maudits';
+  document.getElementById('pTitle').textContent = VIEWS[v].t;
+  document.getElementById('pSub').textContent = VIEWS[v].s;
+  document.title = v === 'journal' ? 'Journal Phasmophobia' : 'Objets maudits · Journal Phasmophobia';
+  document.querySelectorAll('.nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (dlg.open) dlg.close(); if (cdlg.open) cdlg.close();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
