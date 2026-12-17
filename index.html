@@ -416,6 +416,28 @@ addEventListener('resize', () => { if (!hint.hidden) document.documentElement.st
 route();
 }
 </script>
+<script>
+// Garde l'écran allumé tant que l'appli est ouverte (Screen Wake Lock API).
+(()=>{
+  if(!('wakeLock' in navigator))return;
+  let verrou=null;
+  async function garder(){
+    if(verrou||document.visibilityState!=='visible')return;
+    try{
+      verrou=await navigator.wakeLock.request('screen');
+      verrou.addEventListener('release',()=>{verrou=null});
+    }catch(e){verrou=null}
+  }
+  // iOS lâche le verrou quand l'appli passe en arrière-plan : on le redemande au retour.
+  document.addEventListener('visibilitychange',garder);
+  addEventListener('pageshow',garder);
+  addEventListener('focus',garder);
+  // Safari peut exiger un geste de l'utilisateur : chaque toucher retente si besoin.
+  addEventListener('pointerdown',garder,{passive:true});
+  addEventListener('touchend',garder,{passive:true});
+  garder();
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
