@@ -653,10 +653,10 @@ let taps = [];
 const toMs = bpm => Math.max(0, (bpm - 30) / 42);
 const toBpm = ms => 30 + 42 * ms;
 const BANDS = [
-  {max:1.3, name:'Très lente', who:["Revenant qui ne voit personne (1 m/s)", "Deogen tout près de toi (0,4 m/s)", "Dayan quand tu restes immobile près d'elle (1,2 m/s)", "Thayé âgé (jusqu'à 1 m/s)"]},
-  {max:1.6, name:'Lente', who:["Hantu dans une pièce chaude (1,4 m/s)", "Obambo calme (1,45 m/s)", "Jumeaux, le plus lent (1,5 m/s)", "Thayé qui vieillit"]},
-  {max:1.95, name:'Normale', who:["La plupart des entités (1,7 m/s)", "Jumeaux, le plus rapide (1,9 m/s)", "Moroï tant que la santé mentale est haute"]},
-  {max:2.6, name:'Rapide', who:["Djinn, courant allumé, quand il te voit de loin (2,5 m/s)", "Raiju près d'appareils allumés (2,5 m/s)", "Dayan quand tu bouges près d'elle (2,25 m/s)", "Moroï quand la santé mentale est basse (jusqu'à 2,25 m/s)", "Hantu dans le froid", "Obambo agressif (1,96 m/s)", "Gallu énervé", "N'importe quelle entité qui te voit depuis quelques secondes"]},
+  {max:1.3, name:'Très lente', who:["Revenant qui ne voit personne (1 m/s)", "Deogen tout près de toi (0,4 à 0,9 m/s)", "Dayan quand tu restes immobile près d'elle (1,2 m/s)", "Thayé âgé (jusqu'à 1 m/s)"]},
+  {max:1.6, name:'Lente', who:["Hantu dans une pièce chaude (1,4 m/s)", "Obambo calme (1,45 m/s)", "Jumeaux, le plus lent (1,5 m/s)", "Moroï tant que la santé mentale est haute (1,5 m/s)", "Gallu épuisé après une chasse (1,36 m/s)", "Thayé qui vieillit"]},
+  {max:1.95, name:'Normale', who:["La plupart des entités (1,7 m/s)", "Jumeaux, le plus rapide (1,9 m/s)"]},
+  {max:2.6, name:'Rapide', who:["Djinn, courant allumé, quand il te voit de loin (2,5 m/s)", "Raiju près d'appareils allumés (2,5 m/s)", "Dayan quand tu bouges près d'elle (2,25 m/s)", "Moroï quand la santé mentale est basse (jusqu'à 2,25 m/s)", "Hantu dans le froid", "Obambo agressif (1,96 m/s)", "Gallu énervé (1,96 m/s)", "N'importe quelle entité qui te voit depuis quelques secondes"]},
   {max:99, name:'Très rapide', who:["Revenant qui te voit (3 m/s)", "Deogen loin de toi (3 m/s)", "Thayé jeune (2,75 m/s)", "Hantu sous 0 °C (2,7 m/s)", "N'importe quelle entité qui te poursuit depuis plus de 10 s (jusqu'à 2,8 m/s)"]}
 ];
 const fmtN = (n, d) => n.toFixed(d).replace('.', ',');
