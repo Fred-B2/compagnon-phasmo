@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Journal Phasmophobia</title>
-<meta name="claude:search" content="Aide de jeu pour Phasmophobia : on coche les preuves trouvées (EMF 5, D.O.T.S, UV, températures glaciales, orbe, écriture, Spirit Box) et la page barre les preuves devenues impossibles et masque les entités éliminées. Chaque entité encore possible s'ouvre dans une fiche avec ses preuves, sa preuve forcée et ses particularités. Un codex des objets maudits détaille Ouija, patte de singe, tarot et autres. Style carnet d'enquête sombre, façon journal du jeu, pensé pour téléphone et ordinateur.">
+<meta name="claude:search" content="Aide de jeu pour Phasmophobia : on coche les preuves trouvées (EMF 5, D.O.T.S, UV, températures glaciales, orbe, écriture, Spirit Box) et la page barre les preuves devenues impossibles et masque les entités éliminées. Chaque entité encore possible s'ouvre dans une fiche avec ses preuves, sa preuve forcée et ses particularités. Un codex des objets maudits détaille Ouija, patte de singe, tarot et autres. Des chronos (encens, entre deux chasses, durée de chasse) et un mesureur de vitesse de marche aident à reconnaître l'entité. Style carnet d'enquête sombre, façon journal du jeu, pensé pour téléphone et ordinateur.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -146,11 +146,59 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .hc li{margin:2px 0}
 body.hasHint footer{padding-bottom:calc(var(--hint-h,0px) + 24px)}
 @media(prefers-reduced-motion:reduce){.hhead .chev{transition:none}}
+/* chronos */
+.tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:22px 0 40px}
+.tm{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.tm.run{border-color:var(--uv)}
+.tm h2{font-size:22px}
+.tm .when{margin:0;color:var(--mute);font-size:14px}
+.clock{font:400 52px/1 "Special Elite",Courier,monospace;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clock small{font:600 14px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-left:8px}
+.state{margin:0;font-weight:600;min-height:1.5em}
+.track{position:relative;height:10px;border-radius:5px;background:#262b30;margin:16px 0 22px}
+.track.mks{margin-top:30px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:var(--uv)}
+.track .mk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.track .mk span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap}
+.track .mk span.r{left:auto;right:0;transform:none}
+.track .mk span.up{top:-20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn.go{background:var(--uv);border-color:var(--uv);color:#101214}
+.btn.hot{background:var(--red);border-color:var(--red);color:#101214}
+.btn[hidden]{display:none}
+.verdict{margin:0;padding:10px 12px;border-radius:8px;background:#22262a;font-size:15px}
+.verdict.good{background:#1f2715;box-shadow:inset 0 0 0 1px #3d4f22}
+.verdict.warn{background:#2f2422;box-shadow:inset 0 0 0 1px #5a3a34}
+.verdict[hidden]{display:none}
+.tm h3{font:600 13px Inter,sans-serif;color:var(--mute);margin:4px 0 0}
+.tm ul{margin:0;padding:0 0 0 18px;font-size:14px}
+.tm li{margin:3px 0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts .seg{flex-wrap:wrap}
+.opts .seg button{flex:1 1 auto}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;min-height:40px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--uv);flex:none}
+/* vitesse */
+.spd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:22px 0 40px;align-items:start}
+.tap{all:unset;box-sizing:border-box;display:grid;place-items:center;width:100%;min-height:200px;border-radius:16px;border:2px dashed var(--mute);background:#15181b;cursor:pointer;text-align:center;font:400 26px/1.2 "Special Elite",Courier,monospace;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.tap:focus-visible{outline:2px solid var(--uv);outline-offset:2px}
+.tap.hit{border-color:var(--uv);background:#1f2715}
+.tap small{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:6px}
+.read{display:flex;gap:12px;flex-wrap:wrap}
+.read div{flex:1 1 120px;background:#22262a;border-radius:10px;padding:10px 12px}
+.read b{display:block;font:400 30px/1.1 "Special Elite",Courier,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+.tm .scale{display:flex;gap:3px;margin:0;padding:0;list-style:none}
+.tm .scale li{margin:0;flex:1;text-align:center;font-size:11px;padding:6px 2px;border-radius:6px;background:#262b30;color:#c9cdc8}
+.tm .scale li.on{background:var(--uv);color:#101214;font-weight:700}
+.refs{display:flex;flex-wrap:wrap;gap:8px}
+.refs .btn{flex:1 1 140px;font-size:14px}
+.refs .btn[aria-pressed=true]{border-color:var(--uv);color:var(--uv)}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <nav class="nav" aria-label="Pages"><a href="#journal" data-v="journal">Journal d'enquête</a><a href="#objets-maudits" data-v="objets-maudits">Objets maudits</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="#journal" data-v="journal">Journal d'enquête</a><a href="#objets-maudits" data-v="objets-maudits">Objets maudits</a><a href="#chronos" data-v="chronos">Chronos</a><a href="#vitesse" data-v="vitesse">Vitesse</a></nav>
   <h1 id="pTitle">Journal d'enquête</h1>
   <p class="sub" id="pSub">Coche les preuves trouvées pendant la partie. Les preuves impossibles se barrent et les entités impossibles disparaissent toutes seules.</p>
 </div></header>
@@ -182,6 +230,41 @@ body.hasHint footer{padding-bottom:calc(var(--hint-h,0px) + 24px)}
     <ul class="rules" id="rules"></ul>
     <p class="help">Touche un objet pour voir comment l'utiliser, ce qu'il coûte et ce qui le fait mal tourner.</p>
     <ul id="objs"></ul>
+  </section>
+
+  <section id="vChronos" aria-label="Chronos" hidden>
+    <div class="tms" id="tms"></div>
+  </section>
+
+  <section id="vVitesse" aria-label="Vitesse de marche" hidden>
+    <div class="spd">
+      <div class="tm">
+        <button type="button" class="tap" id="tap">Tape à chaque pas<small>ou barre d'espace sur ordinateur</small></button>
+        <div class="read">
+          <div><b id="sBpm">–</b><span>pas par minute</span></div>
+          <div><b id="sMs">–</b><span>m/s (estimation)</span></div>
+        </div>
+        <ul class="scale" id="sScale" aria-hidden="true"><li>Très lente</li><li>Lente</li><li>Normale</li><li>Rapide</li><li>Très rapide</li></ul>
+        <p class="state" id="sState" aria-live="polite">Tape au moins 4 pas pour avoir une mesure.</p>
+        <div class="acts"><button type="button" class="btn" id="sReset">Effacer la mesure</button></div>
+      </div>
+      <div class="tm">
+        <h2>Ce que ça veut dire</h2>
+        <div class="verdict" id="sWho">Les entités qui marchent à cette vitesse s'afficheront ici.</div>
+        <h3>Pour une mesure fiable</h3>
+        <ul>
+          <li>Toutes les entités accélèrent quand elles te voient, jusqu'à environ 2,8 m/s au bout de 13 s. Mesure quand elle ne te voit pas, caché ou derrière une porte.</li>
+          <li>Tape pendant 5 à 10 pas. Si tu t'arrêtes plus de 2 s, une nouvelle mesure commence.</li>
+          <li>La vitesse estimée est approximative : compare surtout avec le rythme normal ci-dessous.</li>
+          <li>Lune de sang : toutes les entités vont 15 % plus vite.</li>
+        </ul>
+      </div>
+      <div class="tm">
+        <h2>Rythmes de référence</h2>
+        <p class="when">Écoute un rythme pour le comparer aux pas que tu entends. Touche encore pour arrêter. Sur iPhone, coupe le mode silencieux.</p>
+        <div class="refs" id="refs"></div>
+      </div>
+    </div>
   </section>
 </div></main>
 
@@ -393,15 +476,17 @@ cdlg.addEventListener('click', ev => { if (ev.target === cdlg) cdlg.close(); });
 /* Deux pages : le journal et le codex. Les preuves cochées restent en mémoire. */
 const VIEWS = {
   'journal': {t: "Journal d'enquête", s: 'Coche les preuves trouvées pendant la partie. Les preuves impossibles se barrent et les entités impossibles disparaissent toutes seules.'},
-  'objets-maudits': {t: 'Objets maudits', s: "Ce que fait chaque objet maudit, ce qu'il coûte en santé mentale et ce qui déclenche une chasse maudite."}
+  'objets-maudits': {t: 'Objets maudits', s: "Ce que fait chaque objet maudit, ce qu'il coûte en santé mentale et ce qui déclenche une chasse maudite."},
+  'chronos': {t: 'Chronos', s: "Lance le bon chrono au bon moment : le moment où l'entité chasse permet d'en exclure ou d'en repérer certaines."},
+  'vitesse': {t: 'Vitesse de marche', s: "Pendant une chasse, tape au rythme des pas de l'entité : l'appli estime sa vitesse et te dit qui marche comme ça."}
 };
+const VSEC = {'journal': 'vJournal', 'objets-maudits': 'vCodex', 'chronos': 'vChronos', 'vitesse': 'vVitesse'};
 function route() {
   const v = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'journal';
-  document.getElementById('vJournal').hidden = v !== 'journal';
-  document.getElementById('vCodex').hidden = v !== 'objets-maudits';
+  for (const k in VSEC) document.getElementById(VSEC[k]).hidden = v !== k;
   document.getElementById('pTitle').textContent = VIEWS[v].t;
   document.getElementById('pSub').textContent = VIEWS[v].s;
-  document.title = v === 'journal' ? 'Journal Phasmophobia' : 'Objets maudits · Journal Phasmophobia';
+  document.title = v === 'journal' ? 'Journal Phasmophobia' : VIEWS[v].t + ' · Journal Phasmophobia';
   document.querySelectorAll('.nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (dlg.open) dlg.close(); if (cdlg.open) cdlg.close();
   render();
@@ -414,6 +499,231 @@ for (const d of [dlg, cdlg]) {
 addEventListener('hashchange', route);
 addEventListener('resize', () => { if (!hint.hidden) document.documentElement.style.setProperty('--hint-h', hint.offsetHeight + 'px'); });
 route();
+}
+</script>
+<script>
+/* Chronos : encens, entre deux chasses, durée de chasse. Les départs sont gardés en mémoire. */
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const sec = s => Math.floor(s) + ' s';
+const TKEY = 'phasmo-chronos-v1';
+let T = {};
+try { T = JSON.parse(localStorage.getItem(TKEY)) || {}; } catch(e) {}
+const saveT = () => { try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch(e) {} };
+
+/* Durées de chasse (wiki) : sans la période de grâce du début */
+const DUR = {amateur:[15,30,40], inter:[20,40,50], pro:[30,50,60], cauch:[30,50,60]};
+const GRACE = {amateur:5, inter:4, pro:3, cauch:2};
+const SIZES = [['0','Petite'],['1','Moyenne'],['2','Grande']];
+const DIFFS = [['amateur','Amateur'],['inter','Intermédiaire'],['pro','Professionnel'],['cauch','Cauchemar / Démence']];
+if (!T.cfg) T.cfg = {size:'0', diff:'pro', curse:false};
+const huntLen = () => GRACE[T.cfg.diff] + DUR[T.cfg.diff][+T.cfg.size] + (T.cfg.curse ? 20 : 0);
+
+const TIMERS = [
+  {id:'inc', title:"Chrono d'encens", max:200,
+   when:"Lance-le dès que la fumée d'encens touche l'entité (à 3 à 5 m d'elle), en dehors d'une chasse.",
+   marks:[[60,'Démon'],[90,'Autres'],[180,'Esprit']],
+   start:'Encens posé', stop:'Elle chasse !',
+   state(t) {
+     if (t < 60) return 'Aucune chasse normale possible pour l\'instant.';
+     if (t < 90) return 'Seul un Démon peut déjà chasser.';
+     if (t < 180) return 'Toutes peuvent chasser, sauf un Esprit.';
+     return 'La protection est finie pour toutes les entités.';
+   },
+   verdict(t) {
+     if (t < 60) return ['warn', `Chasse à ${sec(t)} : trop tôt pour une entité touchée par l'encens. La fumée ne l'a sans doute pas atteinte, ou c'est une chasse maudite. Ne conclus rien et recommence.`];
+     if (t < 90) return ['good', `Chasse à ${sec(t)} : c'est un Démon. C'est la seule entité qui peut rechasser moins de 90 s après l'encens.`];
+     if (t < 180) return ['good', `Chasse à ${sec(t)} : ce n'est pas un Esprit (il serait protégé 180 s). Ce n'est pas non plus un Démon s'il a eu l'occasion de chasser plus tôt.`];
+     return ['', `Chasse à ${sec(t)} : rien n'est exclu, l'Esprit reste possible.`];
+   },
+   tips:["Pas de chasse entre 90 et 180 s alors que la santé mentale est basse : bon indice pour un Esprit. Refais le test pour confirmer, une entité calme peut aussi ne pas chasser.",
+         "Chasse entre 60 et 90 s : Démon presque sûr.",
+         "Yurei : l'encens dans sa pièce l'y enferme 90 s. Si les interactions s'arrêtent ailleurs pendant ce temps, pense à lui.",
+         "Pendant une chasse, l'encens aveugle l'entité 5 s (7,5 s pour un Moroï) : ce chrono ne sert pas à ça."]},
+  {id:'cd', title:'Chrono entre deux chasses', max:40,
+   when:'Lance-le à la fin d\'une chasse : les lumières arrêtent de clignoter et les portes se déverrouillent.',
+   marks:[[20,'Démon'],[25,'Autres']],
+   start:'Chasse finie', stop:'Elle rechasse !',
+   state(t) {
+     if (t < 20) return 'Aucune chasse normale possible : profites-en pour sortir et poser l\'encens.';
+     if (t < 25) return 'Seul un Démon peut déjà rechasser.';
+     return 'Toutes les entités peuvent rechasser.';
+   },
+   verdict(t) {
+     if (t < 20) return ['warn', `Nouvelle chasse à ${sec(t)} : trop tôt pour une chasse normale. C'est une chasse maudite (objet maudit), ou le chrono a été lancé en retard.`];
+     if (t < 25) return ['good', `Nouvelle chasse à ${sec(t)} : c'est un Démon. Il est le seul à pouvoir rechasser avant 25 s.`];
+     return ['', `Nouvelle chasse à ${sec(t)} : normal pour toutes les entités. Si la santé mentale de l'équipe est encore haute, regarde les entités à seuil élevé : Démon (70 %), Thayé jeune (75 %), Yokai si on parle (80 %), Raiju près d'appareils (65 %), Obambo agressif (65 %), Onryo (60 %), Cauchemar dans le noir (60 %).`];
+   },
+   tips:["Deux chasses très rapprochées avec une santé mentale haute : Démon très probable.",
+         "Ce chrono et celui de l'encens se combinent : encens juste après une chasse, puis surveille les deux."]},
+  {id:'hunt', title:'Chrono de chasse', max:0, countdown:true,
+   when:"Lance-le quand la chasse commence : les lumières clignotent et la porte d'entrée se verrouille.",
+   start:'La chasse commence', stop:'La chasse est finie',
+   state(t) {
+     const left = huntLen() - t;
+     if (left > 0) return `Reste caché encore environ ${sec(Math.ceil(left))}.`;
+     return 'La chasse devrait être finie. Touche « La chasse est finie » quand les lumières redeviennent normales.';
+   },
+   verdict(t) {
+     const L = huntLen(), d = t - L;
+     if (d > 12 && !T.cfg.curse) return ['good', `Chasse de ${sec(t)}, environ ${sec(d)} de plus que prévu : une chasse maudite a sans doute eu lieu dans ce contrat (toutes les chasses durent alors 20 s de plus). Coche la case ci-dessus.`];
+     if (t >= L * 0.72 && t <= L * 0.88) return ['good', `Chasse de ${sec(t)}, environ 20 % plus courte que prévu (${sec(L)}) : signe d'un Obambo en état agressif.`];
+     if (t < L * 0.72) return ['warn', `Chasse de ${sec(t)}, bien plus courte que prévu (${sec(L)}). Vérifie la taille de la carte et la difficulté, ou le chrono a été lancé en retard.`];
+     return ['', `Chasse de ${sec(t)} : durée normale (prévue ${sec(L)}).`];
+   },
+   tips:["Cartes petites : maisons (Tanglewood, Edgefield, Ridgeview, Willow), fermes (Grafton, Bleasdale), Camp Woodwind. Moyennes : Prison, camping Maple Lodge. Grandes : Sunny Meadows, lycée Brownstone.",
+         "Le début de chasse a quelques secondes de grâce (5 s en Amateur, 2 s en Cauchemar) : elles sont comptées dans le chrono.",
+         "Après la chasse, lance tout de suite le chrono entre deux chasses."]}
+];
+
+const box = document.getElementById('tms');
+box.innerHTML = TIMERS.map(c => `<article class="tm" id="t-${c.id}">
+  <h2>${esc(c.title)}</h2>
+  <p class="when">${esc(c.when)}</p>
+  ${c.id === 'hunt' ? `<div class="opts">
+    <div class="seg" role="group" aria-label="Taille de la carte" data-k="size">${SIZES.map(([v,l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Difficulté" data-k="diff">${DIFFS.map(([v,l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="hCurse"> Une chasse maudite a déjà eu lieu dans ce contrat (+20 s)</label>
+  </div>` : ''}
+  <div class="clock" aria-live="off"><span class="cv">0:00</span><small class="cs"></small></div>
+  <div class="track${c.marks ? ' mks' : ''}"><div class="fill"></div>${(c.marks || []).map(([s, l], i, a) => `<div class="mk" style="left:${s / c.max * 100}%"><span class="${i % 2 ? 'up' : ''}${i === a.length - 1 && s / c.max > .85 ? ' r' : ''}">${s} s · ${esc(l)}</span></div>`).join('')}</div>
+  <p class="state" aria-live="polite"></p>
+  <div class="acts">
+    <button type="button" class="btn go" data-a="start">${esc(c.start)}</button>
+    <button type="button" class="btn hot" data-a="stop" hidden>${esc(c.stop)}</button>
+    <button type="button" class="btn" data-a="reset" hidden>Remettre à zéro</button>
+  </div>
+  <p class="verdict" hidden></p>
+  <h3>Comment s'en servir</h3>
+  <ul>${c.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+</article>`).join('');
+
+function draw() {
+  const now = Date.now();
+  for (const c of TIMERS) {
+    const el = document.getElementById('t-' + c.id), st = T[c.id] || {};
+    const run = !!st.start && st.end == null;
+    const t = st.start ? ((st.end ?? now) - st.start) / 1000 : 0;
+    const max = c.countdown ? huntLen() : c.max;
+    el.classList.toggle('run', run);
+    let cv = fmt(t), cs = '';
+    if (c.countdown) {
+      if (!st.start) { cv = fmt(max); cs = 'prévues'; }
+      else if (!run) cs = 'de chasse';
+      else if (t < max) { cv = fmt(Math.ceil(max - t)); cs = 'restantes'; }
+      else { cv = '+' + fmt(t - max); cs = 'de plus que prévu'; }
+    }
+    el.querySelector('.cv').textContent = cv;
+    el.querySelector('.cs').textContent = cs;
+    el.querySelector('.fill').style.width = Math.min(100, t / max * 100) + '%';
+    el.querySelector('.state').textContent = run ? c.state(t) : st.start ? '' : (c.countdown ? `Durée prévue : ${sec(max)}.` : 'Prêt.');
+    el.querySelector('[data-a=start]').hidden = !!st.start;
+    el.querySelector('[data-a=stop]').hidden = !run;
+    el.querySelector('[data-a=reset]').hidden = !st.start;
+    const v = el.querySelector('.verdict');
+    if (st.start && st.end != null) { const [k, txt] = c.verdict(t); v.className = 'verdict' + (k ? ' ' + k : ''); v.textContent = txt; v.hidden = false; }
+    else v.hidden = true;
+  }
+  const h = document.getElementById('t-hunt');
+  h.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === T.cfg[g.dataset.k])));
+  document.getElementById('hCurse').checked = !!T.cfg.curse;
+}
+box.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const el = b.closest('.tm'), id = el.id.slice(2);
+  if (b.dataset.a === 'start') T[id] = {start: Date.now()};
+  else if (b.dataset.a === 'stop') { if (T[id]) T[id].end = Date.now(); }
+  else if (b.dataset.a === 'reset') delete T[id];
+  else if (b.dataset.v && b.closest('.seg')) T.cfg[b.closest('.seg').dataset.k] = b.dataset.v;
+  else return;
+  saveT(); draw();
+});
+document.getElementById('hCurse').addEventListener('change', e => { T.cfg.curse = e.target.checked; saveT(); draw(); });
+draw();
+setInterval(() => { if (!document.getElementById('vChronos').hidden) draw(); }, 250);
+addEventListener('hashchange', draw);
+}
+
+/* Vitesse de marche : on tape au rythme des pas, l'appli estime la vitesse. */
+{
+const tap = document.getElementById('tap');
+let taps = [];
+/* Rythme des pas ≈ 30 + 42 × vitesse (m/s) : ~100 pas/min à 1,7 m/s. Estimation, d'où le rythme de référence. */
+const toMs = bpm => Math.max(0, (bpm - 30) / 42);
+const toBpm = ms => 30 + 42 * ms;
+const BANDS = [
+  {max:1.3, name:'Très lente', who:["Revenant qui ne voit personne (1 m/s)", "Deogen tout près de toi (0,4 m/s)", "Dayan quand tu restes immobile près d'elle (1,2 m/s)", "Thayé âgé (jusqu'à 1 m/s)"]},
+  {max:1.6, name:'Lente', who:["Hantu dans une pièce chaude (1,4 m/s)", "Obambo calme (1,45 m/s)", "Jumeaux, le plus lent (1,5 m/s)", "Thayé qui vieillit"]},
+  {max:1.95, name:'Normale', who:["La plupart des entités (1,7 m/s)", "Jumeaux, le plus rapide (1,9 m/s)", "Moroï tant que la santé mentale est haute"]},
+  {max:2.6, name:'Rapide', who:["Djinn, courant allumé, quand il te voit de loin (2,5 m/s)", "Raiju près d'appareils allumés (2,5 m/s)", "Dayan quand tu bouges près d'elle (2,25 m/s)", "Moroï quand la santé mentale est basse (jusqu'à 2,25 m/s)", "Hantu dans le froid", "Obambo agressif (1,96 m/s)", "Gallu énervé", "N'importe quelle entité qui te voit depuis quelques secondes"]},
+  {max:99, name:'Très rapide', who:["Revenant qui te voit (3 m/s)", "Deogen loin de toi (3 m/s)", "Thayé jeune (2,75 m/s)", "Hantu sous 0 °C (2,7 m/s)", "N'importe quelle entité qui te poursuit depuis plus de 10 s (jusqu'à 2,8 m/s)"]}
+];
+const fmtN = (n, d) => n.toFixed(d).replace('.', ',');
+function show() {
+  const ints = []; for (let i = 1; i < taps.length; i++) ints.push(taps[i] - taps[i - 1]);
+  const scale = document.querySelectorAll('#sScale li');
+  if (ints.length < 3) {
+    document.getElementById('sBpm').textContent = taps.length ? taps.length + ' pas' : '–';
+    document.getElementById('sMs').textContent = '–';
+    scale.forEach(l => l.classList.remove('on'));
+    document.getElementById('sState').textContent = taps.length ? 'Continue de taper…' : 'Tape au moins 4 pas pour avoir une mesure.';
+    document.getElementById('sWho').textContent = "Les entités qui marchent à cette vitesse s'afficheront ici.";
+    return;
+  }
+  const last = ints.slice(-8), avg = last.reduce((a, b) => a + b, 0) / last.length;
+  const bpm = 60000 / avg, ms = toMs(bpm), bi = BANDS.findIndex(b => ms < b.max);
+  document.getElementById('sBpm').textContent = Math.round(bpm);
+  document.getElementById('sMs').textContent = fmtN(ms, 1);
+  scale.forEach((l, i) => l.classList.toggle('on', i === bi));
+  let msg = `Allure ${BANDS[bi].name.toLowerCase()}.`;
+  if (ints.length >= 7) {
+    const h = Math.floor(ints.length / 2), a1 = ints.slice(0, h).reduce((a, b) => a + b, 0) / h, a2 = ints.slice(h).reduce((a, b) => a + b, 0) / (ints.length - h);
+    const r = a1 / a2;
+    if (r > 1.15) msg += " Elle accélère : elle t'a peut-être vu, ou c'est un Revenant, un Hantu qui entre dans le froid, un Deogen qui s'éloigne, une Dayan qui te voit bouger.";
+    else if (r < 0.87) msg += " Elle ralentit : Revenant qui t'a perdu, Deogen qui s'approche, Hantu qui passe au chaud, Dayan quand tu t'immobilises.";
+    else msg += ' Rythme stable.';
+  }
+  document.getElementById('sState').textContent = msg;
+  document.getElementById('sWho').innerHTML = '<b>Correspond à :</b><ul>' + BANDS[bi].who.map(w => `<li>${w}</li>`).join('') + '</ul>';
+}
+function hit() {
+  const now = performance.now();
+  if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+  taps.push(now); if (taps.length > 24) taps.shift();
+  tap.classList.add('hit'); setTimeout(() => tap.classList.remove('hit'), 90);
+  show();
+}
+tap.addEventListener('pointerdown', ev => { ev.preventDefault(); hit(); });
+tap.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); hit(); } });
+addEventListener('keydown', ev => {
+  if (ev.code !== 'Space' || document.getElementById('vVitesse').hidden || ev.repeat) return;
+  if (ev.target.closest && ev.target.closest('button,input') && ev.target !== tap) return;
+  ev.preventDefault(); hit();
+});
+document.getElementById('sReset').addEventListener('click', () => { taps = []; show(); });
+show();
+
+/* Rythmes de référence joués avec un petit son de pas */
+const REFS = [[1, 'Très lente · 1 m/s'], [1.7, 'Normale · 1,7 m/s'], [2.5, 'Rapide · 2,5 m/s'], [3, 'Très rapide · 3 m/s']];
+const refs = document.getElementById('refs');
+refs.innerHTML = REFS.map(([ms, l]) => `<button type="button" class="btn" data-ms="${ms}" aria-pressed="false">${l}<br><small>${Math.round(toBpm(ms))} pas/min</small></button>`).join('');
+let ac = null, timer = null, cur = null;
+function step() {
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + .12);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .15);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .16);
+}
+function stopRef() { clearInterval(timer); timer = null; cur = null; refs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+refs.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const was = cur === b; stopRef(); if (was) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch(e) { return; }
+  cur = b; b.setAttribute('aria-pressed', 'true');
+  step(); timer = setInterval(step, 60000 / toBpm(+b.dataset.ms));
+});
+addEventListener('hashchange', stopRef);
 }
 </script>
 <script>
