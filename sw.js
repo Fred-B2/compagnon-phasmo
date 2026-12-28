@@ -1,6 +1,7 @@
 // Garde l'appli en mémoire sur le téléphone pour qu'elle marche sans internet.
-const CACHE = 'phasmo-v9';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'phasmo-v10';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+  'fonts/special-elite-latin.woff2', 'fonts/inter-latin.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
